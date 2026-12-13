@@ -53,6 +53,17 @@ a:hover { color: var(--green); }
 }
 .sidebar li a:hover, .sidebar li a.active { background: rgba(255,255,255,.22); color: #fff; }
 
+/* Facebook/Instagram-icoontjes onderaan het menu */
+.sidebar-social { display: flex; gap: 12px; margin: 28px 16px 0; }
+.sidebar-social a {
+  display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.7);
+  color: #fff;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.sidebar-social a:hover { background: #fff; color: var(--green-dark); border-color: #fff; }
+
 .topbar { display: none; }
 .overlay { display: none; }
 
@@ -141,6 +152,48 @@ p { margin: 0 0 1em; max-width: 72ch; }
 .next-show small { display: block; color: var(--green-dark); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; font-size: 12px; }
 .next-show strong { font-size: 17px; }
 .next-show .arrow { margin-left: auto; font-size: 24px; color: var(--green-dark); }
+
+/* ---------- In de pers ---------- */
+.press-card {
+  padding: 22px 24px;
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,.04);
+}
+.press-source { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.press-badge {
+  padding: 2px 12px; border-radius: 999px;
+  background: var(--green); color: #fff;
+  font-size: 13px; font-weight: 600; letter-spacing: .3px;
+}
+.press-date { color: var(--muted); font-size: 14px; }
+.press-card h4 { font-size: 20px; font-weight: 600; margin: 0 0 10px; }
+/* Kaart met foto: foto links, tekst rechts (op telefoon foto boven) */
+.press-card.has-photo {
+  display: grid;
+  grid-template-columns: minmax(160px, 280px) 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.press-photo { display: block; border-radius: 10px; overflow: hidden; }
+.press-photo img {
+  width: 100%; height: auto;
+  transition: transform .3s;
+}
+.press-photo:hover img { transform: scale(1.03); }
+@media (max-width: 640px) {
+  .press-card.has-photo { grid-template-columns: 1fr; gap: 14px; }
+}
+.press-card p { color: var(--muted); margin-bottom: 4px; }
+.press-card .more {
+  display: inline-block; margin-top: 10px;
+  padding: 6px 16px;
+  border: 2px solid var(--green); border-radius: 999px;
+  color: var(--green-dark); font-weight: 600; font-size: 14px; text-decoration: none;
+}
+.press-card .more:hover { background: var(--green); color: #fff; }
 
 /* ---------- Agenda ---------- */
 .event {
@@ -261,9 +314,9 @@ p { margin: 0 0 1em; max-width: 72ch; }
 .members strong { display: block; font-size: 17px; }
 .members span { color: var(--muted); font-size: 14px; }
 
-/* ---------- Repertoire / Facebook / Contact ---------- */
+/* ---------- Repertoire / Contact ---------- */
 .soundcloud { width: 100%; max-width: 720px; border-radius: var(--radius); margin-top: 8px; }
-.fb-wrap { max-width: 500px; }
+/* Mailknop bij Contact */
 .mail-btn {
   display: inline-flex; align-items: center; gap: 10px;
   margin: 4px 0 20px;

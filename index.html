@@ -42,12 +42,23 @@
   <ul>
     <li><a href="#home">Home</a></li>
     <li><a href="#wiezijnwij">Wie zijn wij</a></li>
+    <li><a href="#pers">In de pers</a></li>
     <li><a href="#optredens">Optredens</a></li>
     <li><a href="#leden">All X vrouwen</a></li>
     <li><a href="#repertoire">Repertoire</a></li>
-    <li><a href="#facebook">Facebook</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
+  <div class="sidebar-social">
+    <a href="mailto:info.allxclusive@gmail.com?subject=Vraag%20via%20de%20website&amp;body=Hallo%20All%20Xclusive%2C%0A%0A" aria-label="Stuur All Xclusive een mail" title="Mail">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+    </a>
+    <a href="https://www.facebook.com/vocalgroupallxclusive" target="_blank" rel="noopener" aria-label="All Xclusive op Facebook" title="Facebook">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/allxclusive2017/" target="_blank" rel="noopener" aria-label="All Xclusive op Instagram" title="Instagram">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>
+    </a>
+  </div>
 </nav>
 <div class="overlay" id="overlay"></div>
 
@@ -60,7 +71,9 @@
 
     <div class="carousel" id="carousel">
       <div class="carousel-track">
-        <img src="img/slide2.jpg" alt="All Xclusive" width="1600" height="625">
+        <!-- data-seizoen="kerst": in november en december vooraan, de rest van het jaar achteraan -->
+        <img data-seizoen="kerst" src="img/slide-kerst.jpg" alt="All Xclusive in kerstkleding onder de kerstverlichting" width="1600" height="625">
+        <img src="img/slide2.jpg" alt="All Xclusive" width="1600" height="625" loading="lazy">
         <img src="img/slide4.jpg" alt="All Xclusive tijdens een optreden" width="1600" height="621" loading="lazy">
         <img src="img/slide3.jpg" alt="All Xclusive" width="1600" height="625" loading="lazy">
       </div>
@@ -70,14 +83,19 @@
     </div>
 
     <!-- wordt automatisch gevuld met het eerstvolgende optreden -->
-    <a href="#optredens" class="next-show" id="nextShow" hidden></a>
-  </section>
+    <a href="#optredens" class="next-show" id="nextShow" hidden></a>  </section>
 
   <!-- ============ Wie zijn wij ============ -->
   <section id="wiezijnwij">
     <h2>Wie zijn wij</h2>
     <p>All Xclusive is een vocal group die is opgericht in september 2017. Ieder heeft al langer ervaring met meerstemmig zingen. We zijn allemaal vrouw (XX), ieder met een eigen stemgeluid, en samen hebben wij een geheel eigen sound: “All Xclusive”.</p>
     <p>In de zomer van 2017 kwamen wij op het goede idee om samen onze eigen kleine a cappella vocal group te beginnen. Als doel hebben we om muzikaal iets goeds neer te zetten. Belangrijk voor ons is óók om te blijven zingen met plezier en dat af te laten stralen op ons publiek. We zijn al een heel eind en een heel poos op weg, maar we weten zeker (en gelukkig maar) dat we nooit uitgeleerd zullen zijn en dat we elke keer weer nieuwe uitdagingen zullen tegenkomen en anders wel opzoeken!</p>
+  </section>
+
+  <!-- ============ In de pers (gevuld vanuit pers.js) ============ -->
+  <section id="pers">
+    <h2>In de pers</h2>
+    <div id="pers-lijst"></div>
   </section>
 
   <!-- ============ Optredens (gevuld vanuit agenda.js) ============ -->
@@ -111,20 +129,10 @@
       src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/818194587&color=%23a3cb58&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true"></iframe>
   </section>
 
-  <!-- ============ Facebook ============ -->
-  <section id="facebook">
-    <h2>Facebook</h2>
-    <div class="fb-wrap">
-      <div class="fb-page" data-href="https://www.facebook.com/vocalgroupallxclusive" data-tabs="timeline,events" data-width="500" data-height="700" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true" data-lazy="true">
-        <blockquote cite="https://www.facebook.com/vocalgroupallxclusive" class="fb-xfbml-parse-ignore"><a href="https://www.facebook.com/vocalgroupallxclusive">All Xclusive op Facebook</a></blockquote>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ Contact ============ -->
   <section id="contact">
     <h2>Contact</h2>
-    <p>Als je ons iets wilt vragen (bijvoorbeeld of wij een optreden kunnen verzorgen!) dan kan dat via de mail of op onze Facebookpagina.</p>
+    <p>Als je ons iets wilt vragen (bijvoorbeeld of wij een optreden kunnen verzorgen!) dan kan dat via de mail, Facebook of Instagram.</p>
     <a class="mail-btn" href="mailto:info.allxclusive@gmail.com?subject=Vraag%20via%20de%20website&amp;body=Hallo%20All%20Xclusive%2C%0A%0A">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
       Stuur ons een mail
@@ -140,7 +148,11 @@
       </li>
       <li>
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>
-        <a href="https://www.facebook.com/vocalgroupallxclusive" target="_blank" rel="noopener">facebook.com/vocalgroupallxclusive</a>
+        <a href="https://www.facebook.com/vocalgroupallxclusive" target="_blank" rel="noopener">Facebook</a>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>
+        <a href="https://www.instagram.com/allxclusive2017/" target="_blank" rel="noopener">Instagram</a>
       </li>
     </ul>
   </section>
@@ -151,10 +163,7 @@
 </main>
 
 <script src="agenda.js"></script>
+<script src="pers.js"></script>
 <script src="site.js"></script>
-
-<!-- Facebook pagina-plugin -->
-<div id="fb-root"></div>
-<script async defer crossorigin="anonymous" src="https://connect.facebook.net/nl_NL/sdk.js#xfbml=1&version=v22.0"></script>
 </body>
 </html>

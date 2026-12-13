@@ -40,6 +40,14 @@
 
 const AGENDA = [
 
+  // ---------- 2027 ----------
+  {
+    datum:  "2027-01-31",
+    titel:  "Gluren bij de Buren",
+    plaats: "Nieuwegein",
+    info:   "Tijd en adres volgen.",
+  },
+
   // ---------- 2026 ----------
   {
     datum:  "2026-12-17",

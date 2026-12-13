@@ -25,6 +25,19 @@
   var carousel = document.getElementById("carousel");
   if (carousel) {
     var track = carousel.querySelector(".carousel-track");
+
+    // Kerstfoto's (data-seizoen="kerst") staan in november en december vooraan,
+    // de rest van het jaar achteraan.
+    var maand = new Date().getMonth(); // 0 = januari, 10 = november, 11 = december
+    if (maand !== 10 && maand !== 11) {
+      track.querySelectorAll('img[data-seizoen="kerst"]').forEach(function (img) {
+        img.loading = "lazy";
+        track.appendChild(img);
+      });
+      var eerste = track.querySelector("img");
+      if (eerste) eerste.loading = "eager";
+    }
+
     var slides = track.querySelectorAll("img");
     var dotsBox = carousel.querySelector(".carousel-dots");
     var current = 0;
@@ -194,9 +207,17 @@
       komend.forEach(function (ev) { komendBox.appendChild(maakItem(ev, false)); });
     } else {
       var p = el("p", "agenda-empty", "Nieuwe optredens volgen binnenkort! Houd ook onze ");
-      var fb = el("a", null, "Facebookpagina");
-      fb.href = "#facebook";
+      var fb = el("a", null, "Facebook");
+      fb.href = "https://www.facebook.com/vocalgroupallxclusive";
+      fb.target = "_blank";
+      fb.rel = "noopener";
       p.appendChild(fb);
+      p.appendChild(document.createTextNode(" en "));
+      var ig = el("a", null, "Instagram");
+      ig.href = "https://www.instagram.com/allxclusive2017/";
+      ig.target = "_blank";
+      ig.rel = "noopener";
+      p.appendChild(ig);
       p.appendChild(document.createTextNode(" in de gaten."));
       komendBox.appendChild(p);
     }
@@ -251,4 +272,67 @@
   }
 
   toonAgenda();
+
+  /* ---------------- In de pers ---------------- */
+  function toonPers() {
+    var lijstBox = document.getElementById("pers-lijst");
+    if (!lijstBox) return;
+    var sectie = document.getElementById("pers");
+
+    if (typeof PERS === "undefined" || !Array.isArray(PERS)) {
+      lijstBox.appendChild(el("p", "agenda-empty",
+        "De artikelen konden niet geladen worden. (Controleer pers.js op een ontbrekende komma of aanhalingsteken.)"));
+      return;
+    }
+
+    var lijst = PERS.filter(function (a) { return a && a.titel && a.link; });
+    lijst.forEach(function (a) { a._datum = parseDatum(a.datum); });
+    lijst.sort(function (a, b) { return (b._datum || 0) - (a._datum || 0); });
+
+    // Geen artikelen? Dan sectie en menu-item verbergen.
+    if (!lijst.length) {
+      sectie.hidden = true;
+      var menuItem = document.querySelector('.sidebar a[href="#pers"]');
+      if (menuItem) menuItem.parentNode.hidden = true;
+      return;
+    }
+
+    lijst.forEach(function (a) {
+      var kaart = el("article", "press-card" + (a.foto ? " has-photo" : ""));
+
+      if (a.foto) {
+        var fotoLink = el("a", "press-photo");
+        fotoLink.href = a.link;
+        fotoLink.target = "_blank";
+        fotoLink.rel = "noopener";
+        fotoLink.setAttribute("aria-label", "Lees het artikel: " + a.titel);
+        var img = el("img");
+        img.src = a.foto;
+        img.alt = "";
+        img.loading = "lazy";
+        fotoLink.appendChild(img);
+        kaart.appendChild(fotoLink);
+      }
+
+      var tekst = el("div", "press-body");
+      var kop = el("div", "press-source");
+      kop.appendChild(el("span", "press-badge", a.bron || "Artikel"));
+      if (a._datum) {
+        kop.appendChild(el("span", "press-date",
+          a._datum.getDate() + " " + MAANDEN[a._datum.getMonth()] + " " + a._datum.getFullYear()));
+      }
+      tekst.appendChild(kop);
+      tekst.appendChild(el("h4", null, a.titel));
+      if (a.samenvatting) tekst.appendChild(el("p", null, a.samenvatting));
+      var knop = el("a", "more", "Lees het artikel ↗");
+      knop.href = a.link;
+      knop.target = "_blank";
+      knop.rel = "noopener";
+      tekst.appendChild(knop);
+      kaart.appendChild(tekst);
+      lijstBox.appendChild(kaart);
+    });
+  }
+
+  toonPers();
 })();
