@@ -58,9 +58,8 @@ const AGENDA = [
   {
     datum:  "2026-12-16",
     titel:  "Kaarslicht in Vreeswijk",
-    plaats: "Dorpstraat, Vreeswijk",
-    tijd:   "19:00 – 21:00",
-    info:   "De exacte locatie volgt via sociale media.",
+    plaats: "Dorpstraat 10, Vreeswijk",
+    tijd:   "20:00 – 21:30",
     link:   "https://lichtfestivals.nl/kaarslicht-in-vreeswijk",
   },
   {
